@@ -3,6 +3,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 
 const Dashboard = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [email, setEmail] = useState(false);
   const [items, setItems] = useState([
     { id: 1, name: "Product A", price: 1200 },
     { id: 2, name: "Product B", price: 2500 },
@@ -13,7 +14,6 @@ const Dashboard = () => {
     e.preventDefault();
     setIsLoggedIn(true);
   };
-  console.log("Hello World!!!");
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -43,6 +43,8 @@ const Dashboard = () => {
           <form onSubmit={handleLogin}>
             <input
               type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               className="form-control mb-3"
               placeholder="Email"
               required
@@ -97,8 +99,10 @@ const Dashboard = () => {
 
         {/* Main Content */}
         <div className="col-md-10 p-4">
+          <div>
+            Welcome! <span className="text-success">{email}</span>
+          </div>
           <h4 className="mb-4">Product Management</h4>
-
           {/* Create / Edit Form */}
           <div className="card shadow-sm mb-4">
             <div className="card-body">
@@ -133,7 +137,6 @@ const Dashboard = () => {
               </form>
             </div>
           </div>
-
           {/* Data Table */}
           <div className="card shadow-sm">
             <div className="card-body">
